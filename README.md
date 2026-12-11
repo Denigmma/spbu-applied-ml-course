@@ -4,9 +4,25 @@
 
 ## ДЗ 1. CUB-200-2011
 
-Классификация 200 видов птиц. Сравнить три архитектуры и проверить, как на качество влияют итеративная разморозка, аугментация и псевдолейблинг.
+Классификация 200 видов птиц на датасете [CUB-200-2011](https://www.kaggle.com/datasets/coolerextreme/cub-200-2011).
 
-[Ноутбук ДЗ 1](https://github.com/Denigmma/spbu-applied-ml-course/blob/7b82875f2c100eb5d358fc8e30d819ccf2170d98/hw1_iterative_training/hw1_cub200.ipynb) · [PR с решением](https://github.com/Denigmma/spbu-applied-ml-course/pull/1)
+Обучены три архитектуры: ResNet-50, EfficientNet-B7 и EfficientNetV2-S. Для каждой проверены итеративная разморозка слоёв с адаптивным lr, итеративная аугментация и псевдолейблинг. Техники добавляются по очереди: baseline, unfreeze, augment, pseudo. Каждый режим обучен на трёх сидах, результаты усреднены.
+
+[Решение](hw1_iterative_training/hw1_cub200.ipynb)
+
+### Запуск ДЗ 1
+
+Python 3.12
+
+```bash
+pip install -r requirements.txt
+```
+
+```bash
+jupyter lab hw1_iterative_training/hw1_cub200.ipynb
+```
+
+Датасет скачивается внутри ноутбука через `kagglehub`. На Kaggle ноутбук берёт его из `/kaggle/input`, если он подключён как input.
 
 ## ДЗ 2. Агрегация асессорских оценок
 
