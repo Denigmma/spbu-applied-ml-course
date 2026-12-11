@@ -53,7 +53,26 @@ jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=1800 --o
 
 Взять набор случайных векторов, набор эмбеддингов слов или текстов с выраженными кластерами и искусственный набор из случайных центров с добавленным шумом. Применить к каждому набору Product, Additive и Tree, посчитать ошибку представления и сделать выводы.
 
-[Ноутбук ДЗ 3](https://github.com/Denigmma/spbu-applied-ml-course/blob/510c2ddf50b4bc67aa15f8c403151e49d529bcdb/hw3_vector_quantization/hw3_quantization.ipynb) · [PR с решением](https://github.com/Denigmma/spbu-applied-ml-course/pull/3)
+Для текстов взял запросы CLINC150 и получил эмбеддинги с помощью all-MiniLM-L6-v2. Для Tree сравнил дерево кластеров и дерево связанных словарей. Каждый метод обучен при 3, 6 и 9 битах на вектор с тремя разными инициализациями. В ноутбуке сохранены ошибки на отложенных данных, объёмы словарей и примеры того, как сжатие влияет на распознавание намерения запроса.
+
+[Ноутбук ДЗ 3 с результатами](hw3_vector_quantization/hw3_quantization.ipynb)
+
+### Запуск ДЗ 3
+
+На Kaggle импортируйте ноутбук, через **Add Input** подключите оба источника и выберите **Run All**. Достаточно CPU. Полный прогон занял около шести минут. [Запросы CLINC150](https://www.kaggle.com/datasets/hongtrung/clinc150-dataset) · [Веса all-MiniLM-L6-v2](https://www.kaggle.com/datasets/thomasgamet/st-all-minilm-l6-v2-aimo)
+
+Для запуска в Jupyter используйте Python 3.13 и выполните команды из корня репозитория в виртуальном окружении. При первом запуске понадобится доступ в интернет для скачивания корпуса и весов через `kagglehub`.
+
+```bash
+python -m pip install -r hw3_vector_quantization/requirements.txt
+jupyter lab hw3_vector_quantization/hw3_quantization.ipynb
+```
+
+Проверочный запуск из командной строки сохраняет результат в отдельный ноутбук.
+
+```bash
+jupyter nbconvert --to notebook --execute --ExecutePreprocessor.timeout=1800 --output hw3_check.ipynb hw3_vector_quantization/hw3_quantization.ipynb
+```
 
 ## ДЗ 4. Разметка отзывов с помощью LLM
 
